@@ -75,10 +75,30 @@ The Blueprint is configured for a demo deployment. Review Render's current Free-
 
 This is a learning/portfolio prototype, not a production operations platform. Before real operational use, add database migrations, refresh-token rotation/revocation, rate limiting, private metrics access, audit retention controls, dependency and container scanning, backup/restore procedures, threat modelling, and a security review. LLM output is only advisory and must never be trusted to execute commands.
 
+## Live demo
+
+- **Frontend:** https://enterprise-operations-frontend-22ss.onrender.com
+- **API:** https://enterprise-operations-api-22ss.onrender.com
+- **API health:** https://enterprise-operations-api-22ss.onrender.com/healthz
+- **API documentation:** https://enterprise-operations-api-22ss.onrender.com/docs
+
+Both the static frontend and FastAPI service have successful Render deployments. Render application logs recorded HTTP 200 responses from the backend health check.
+
+### First administrator setup
+
+Before signing in, open the [backend service in Render](https://dashboard.render.com/web/srv-dc5895c9v7es739ivndg), go to **Environment**, and add:
+
+- `BOOTSTRAP_ADMIN_EMAIL`: the email address you will use to sign in.
+- `BOOTSTRAP_ADMIN_PASSWORD`: a unique password with at least 12 characters.
+
+Save the environment changes and allow Render to redeploy the backend. The API bootstraps that account as the first administrator. Do not commit these values or share the password.
+
 ## Current validation
 
-- Backend automated tests: 10 passed.
-- Frontend source: syntax/transpilation check passed.
-- Frontend production bundle: not yet verified because the build environment cannot resolve the npm registry.
-- GitHub publication: public repository created and source files committed.
-- Cloud deployment: pending Render workspace selection and Blueprint review/approval.
+- Backend deployment: live.
+- Backend health check: HTTP 200 in Render application logs.
+- Frontend production deployment: live.
+- Frontend production build: successful on Render after adding the Vite client type declaration.
+- Backend automated tests: 10 passed in the prior validation run.
+- PostgreSQL: available on Render Free plan. The current instance is scheduled to expire on **December 28, 2026**; upgrade or migrate before then if you need to retain data.
+
