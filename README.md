@@ -80,4 +80,5 @@ This is a learning/portfolio prototype, not a production operations platform. Be
 - Backend automated tests: 10 passed.
 - Frontend source: syntax/transpilation check passed.
 - Frontend production bundle: not yet verified because the build environment cannot resolve the npm registry.
-- Cloud deployment: pending Render workspace selection and successful GitHub publication.
+- GitHub publication: public repository created and source files committed.
+- Cloud deployment: pending Render workspace selection and Blueprint review/approval.
